@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-dataroom-context-graph"
+version = "0.1.0"
+description = "Build evidence-backed entity/context graphs from synthetic or real business datarooms."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "open-dataroom-context-graph contributors"}]
+keywords = ["dataroom", "context-graph", "rag", "entity-graph", "due-diligence"]
+dependencies = ["typer>=0.12.0", "pydantic>=2.6.0", "pyyaml>=6.0.0", "openpyxl>=3.1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+dataroom-context-graph = "dataroom_context_graph.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataroom_context_graph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
